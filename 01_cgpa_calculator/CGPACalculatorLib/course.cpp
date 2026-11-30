@@ -2,7 +2,8 @@
 #include <string>
 
 namespace CGPACalculatorLib {
-   class Course { std::string course_code;
+   class Course { 
+      std::string course_code;
       std::string course_name; 
       int units;
 
