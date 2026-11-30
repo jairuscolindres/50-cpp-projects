@@ -3,8 +3,8 @@
 #include <vector>
 #include <stdexcept>
 #include "course.cpp"
-#define ID_LENGTH 10
-// ID example: 123-456-789
+#define ID_LENGTH 11
+
 namespace CGPACalculatorLib {
     class Student {
         std::string id;
@@ -12,6 +12,7 @@ namespace CGPACalculatorLib {
         std::vector<Course*> courses;
         double cgpa;
 
+        // ID example: 123-456-789
         void validate_id(std::string& id){
             if(id.length() != ID_LENGTH) {
                 throw std::invalid_argument("ID length needs to be 11 characters.");
