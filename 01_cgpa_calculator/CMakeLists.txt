@@ -24,3 +24,8 @@ target_sources(CGPACalculatorLib
             CGPACalculatorLib/student.cpp
             
 )
+
+target_link_libraries(CGPACalculator
+    PRIVATE 
+        CGPACalculatorLib
+)
