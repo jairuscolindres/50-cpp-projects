@@ -1,0 +1,12 @@
+#include <iostream>
+#include <string>
+#include "include/student.hpp"
+
+int main(){
+    std::string headline = 
+        "Welcome to the Cumulative Grade Point Average (CGPA) Calculator!\n"
+        "\n"
+        "Test";
+    std::cout << headline; 
+    return 0;
+}
