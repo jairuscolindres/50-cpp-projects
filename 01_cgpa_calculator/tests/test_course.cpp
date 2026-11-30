@@ -1,22 +1,23 @@
-#include "../include/course.hpp"
+#include "../CGPACalculatorLib/course.cpp"
 #include <vector>
 #include <string>
 #include <iostream>
 
-bool test_to_string(std::vector<Course*> courses, std::string expected_output){
+bool test_to_string(std::vector<CGPACalculatorLib::Course*>& courses, std::vector<std::string> expected_output){
     bool pass = false;
-    for(Course*& course: courses){
-        pass = course->to_string()
+    for(int i = 0; i < courses.size(); i++){
+        pass = courses[i]->to_string() == expected_output[i];
     }
+    return pass;
 }
 
 int main(){
-    std::vector<Course*> courses; 
-    courses.push_back(new Course("CSIT212","Quantitative Methods", 3));
-    courses.push_back(new Course("CS313","Automata Theory and Formal Languages", 3));
-    courses.push_back(new Course("CS365","Applied AI", 3));
-    courses.push_back(new Course("CS345","Intelligent Systems 1", 3));
-    courses.push_back(new Course("CSIT321","Application Development", 3));
+    std::vector<CGPACalculatorLib::Course*> courses; 
+    courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 3));
+    courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3));
+    courses.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 3));
+    courses.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 3));
+    courses.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 3));
 
     std::vector<std::string> expected_to_string = {
         "CSIT212 - Quantitative Methods - 3", 

@@ -4,6 +4,12 @@ set(CMAKE_C_COMPILER "C:/msys64/ucrt64/bin/gcc.exe")
 set(CMAKE_CXX_COMPILER "C:/msys64/ucrt64/bin/g++.exe")
 project(CGPACalculator)
 
+option(BUILD_TESTING "Enable testing and build tests" ON)
+
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(Tests)
+endif()
 add_executable(CGPACalculator)
 target_sources(CGPACalculator
     PRIVATE main.cpp
