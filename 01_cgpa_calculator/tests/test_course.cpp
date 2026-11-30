@@ -3,15 +3,28 @@
 #include <string>
 #include <iostream>
 
-bool test_to_string(std::vector<CGPACalculatorLib::Course*>& courses, std::vector<std::string> expected_output){
-    bool pass = false;
-    for(int i = 0; i < courses.size(); i++){
-        pass = courses[i]->to_string() == expected_output[i];
+int test_to_string(std::vector<CGPACalculatorLib::Course*>& courses, std::vector<std::string> expected_output){
+    int pass = -1;
+    if(courses.size() < expected_output.size()){
+        std::cout << "Error testing. Input size is not equal to output size.";
+        return -1;
     }
-    return pass;
+    for(int i = 0; i < courses.size(); i++){
+        std::cout << "Diff:\n";
+        std::cout << courses[i]->to_string() + "\t" + expected_output[i] + "\n";
+        pass = courses[i]->to_string() == expected_output[i]? 1 : -1;
+        std::cout << "Pass: " << pass << "\n";
+    }
+    return pass == 1? 0 : -1;
 }
 
-int main(){
+int main(int argc, char* argv[]){
+    if(argc < 2){
+        return -1;
+    }
+
+    std::string op(argv[1]);
+
     std::vector<CGPACalculatorLib::Course*> courses; 
     courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 3));
     courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3));
@@ -26,4 +39,9 @@ int main(){
         "CS345 - Intelligent Systems 1 - 3",
         "CSIT321 - Application Development - 3"
     };
+
+    if(op == "to_string"){
+        return test_to_string(courses, expected_to_string);
+    }
+    return -1;
 }

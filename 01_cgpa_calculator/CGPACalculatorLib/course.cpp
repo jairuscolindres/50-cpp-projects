@@ -16,7 +16,7 @@ namespace CGPACalculatorLib {
       std::string get_name(){ return course_name; }
 
       std::string to_string(){
-         return "Course Code: " + course_code + " - " + "Course: " + course_name + " - " + "Units: " + std::to_string(units);
+         return course_code + " - " + course_name + " - " + std::to_string(units);
       }
    };
 }
