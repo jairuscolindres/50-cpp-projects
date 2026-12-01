@@ -1,13 +1,14 @@
 #pragma once
 #include <string>
 #include <stdexcept>
+#include <format>
 #define MAX_CODE_LENGTH 20
 #define MIN_CODE_LENGTH 5
 namespace CGPACalculatorLib {
    class Course { 
       std::string course_code;
       std::string course_name; 
-      int units;
+      float grade;
       
       void validate_code(std::string& code){
          if (code.size() < MIN_CODE_LENGTH 
@@ -22,16 +23,16 @@ namespace CGPACalculatorLib {
       }
 
       public:
-      Course(std::string course_code, std::string course_name, int units){
+      Course(std::string course_code, std::string course_name, float grade){
          this->course_code = course_code;
          this->course_name = course_name;
-         this->units = units;
+         this->grade = grade;
       }
       std::string get_course_code(){ return course_code; }
       std::string get_name(){ return course_name; }
 
       std::string to_string(){
-         return course_code + " - " + course_name + " - " + std::to_string(units);
+         return course_code + " - " + course_name + " - " + std::format("{:.1f}", grade);
       }
    };
 }
