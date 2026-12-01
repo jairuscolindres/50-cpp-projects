@@ -26,18 +26,18 @@ int main(int argc, char* argv[]){
     std::string op(argv[1]);
 
     std::vector<CGPACalculatorLib::Course*> courses; 
-    courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 3));
-    courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3));
-    courses.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 3));
-    courses.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 3));
-    courses.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 3));
+    courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.5));
+    courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.4));
+    courses.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
+    courses.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.5));
+    courses.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.5));
 
     std::vector<std::string> expected_to_string = {
-        "CSIT212 - Quantitative Methods - 3", 
-        "CS313 - Automata Theory and Formal Languages - 3",
-        "CS365 - Applied AI - 3",
-        "CS345 - Intelligent Systems 1 - 3",
-        "CSIT321 - Application Development - 3"
+        "CSIT212 - Quantitative Methods - 4.5", 
+        "CS313 - Automata Theory and Formal Languages - 3.4",
+        "CS365 - Applied AI - 4.7",
+        "CS345 - Intelligent Systems 1 - 4.5",
+        "CSIT321 - Application Development - 4.5"
     };
 
     if(op == "to_string"){
