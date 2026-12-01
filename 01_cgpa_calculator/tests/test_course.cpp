@@ -2,6 +2,24 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include <stdexcept>
+
+/*
+    I wanted to try out giving invalid inputs to get errors which I would consider
+    as passing the test. However, ctest considers all errors as fail by default and
+    configuring ctest to ignore my custom errors seems overkill.
+*/
+int test_Course(std::vector<CGPACalculatorLib::Course*>& courses){
+    int res = -1;
+    courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.5));
+    courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.4));
+    courses.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
+    courses.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.5));
+    courses.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.5));
+
+    res = 0;
+    return res;
+}
 
 int test_to_string(std::vector<CGPACalculatorLib::Course*>& courses, std::vector<std::string> expected_output){
     int pass = -1;
@@ -26,11 +44,6 @@ int main(int argc, char* argv[]){
     std::string op(argv[1]);
 
     std::vector<CGPACalculatorLib::Course*> courses; 
-    courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.5));
-    courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.4));
-    courses.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
-    courses.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.5));
-    courses.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.5));
 
     std::vector<std::string> expected_to_string = {
         "CSIT212 - Quantitative Methods - 4.5", 
@@ -40,7 +53,15 @@ int main(int argc, char* argv[]){
         "CSIT321 - Application Development - 4.5"
     };
 
+    if(op == "Course"){
+        return test_Course(courses);
+    } 
     if(op == "to_string"){
+        courses.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.5));
+        courses.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.4));
+        courses.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
+        courses.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.5));
+        courses.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.5));
         return test_to_string(courses, expected_to_string);
     }
     return -1;

@@ -16,4 +16,5 @@ function(CourseFunctionsTest op)
     )
 endfunction()
 
+CourseFunctionsTest(Course)
 CourseFunctionsTest(to_string)
