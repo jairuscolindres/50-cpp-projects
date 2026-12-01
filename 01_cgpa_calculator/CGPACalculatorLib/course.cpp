@@ -14,8 +14,7 @@ namespace CGPACalculatorLib {
       void validate_code(std::string& code){
          if (code.size() < MIN_CODE_LENGTH 
             || code.size() > MAX_CODE_LENGTH) {
-            std::cout << "Invalid code. Code must have a length of at least 5 and at most 20.\n" ;
-            // throw std::invalid_argument("Invalid code. Code must have a length of at least 5 and at most 20.");
+            throw std::invalid_argument("Invalid code. Code must have a length of at least 5 and at most 20.");
          }
          int i = 0;
          while(isalpha(code[i++]));
@@ -24,8 +23,7 @@ namespace CGPACalculatorLib {
 
          std::cout << "i: " << i << ", code.size(): " << code.size() << "\n";
          if(i!=code.size()){
-            std::cout << "Invalid code. Code can only have alphanumeric characters.\n";
-            // throw std::invalid_argument("Invalid code. Code can only have alphanumeric characters.");
+            throw std::invalid_argument("Invalid code. Code can only have alphanumeric characters.");
          }
       }
 
