@@ -29,14 +29,15 @@ namespace CGPACalculatorLib {
         }
         public:
 
-        Student(std::string id, std::string name, std::vector<Course*>& courses){
+        Student(std::string& id, std::string& name, std::vector<Course*>& courses){
             validate_id(id);
             this->id = id;
             this->name = name;
             this->courses = courses;
         }
 
-        Student(std::string name){
+        Student(std::string& id, std::string& name){
+            this->id = id;
             this->name = name;
             this->courses = {};
         }
