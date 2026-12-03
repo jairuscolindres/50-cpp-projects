@@ -37,3 +37,4 @@ CourseFunctionsTest(to_string)
 
 StudentFunctionsTest(Student)
 StudentFunctionsTest(StudentWithCourse)
+StudentFunctionsTest(Student_to_string)

@@ -43,11 +43,7 @@ namespace CGPACalculatorLib {
         }
 
         std::string to_string(){
-            std::string course_list = "";
-            for (Course*& course: courses){
-                course_list += course->to_string() + "\n";
-            }
-            return id + " - " + name + "\n";    
+            return id + " - " + name;    
         }
 
         
