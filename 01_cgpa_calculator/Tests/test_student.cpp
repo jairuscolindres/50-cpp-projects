@@ -1,5 +1,47 @@
 #include <string>
 #include "../CGPACalculatorLib/student.cpp"
+#include "../CGPACalculatorLib/course.cpp"
+int test_Student_with_course(std::vector<CGPACalculatorLib::Student*>& students){
+    students.push_back(new CGPACalculatorLib::Student("123-456-789", "John Doe"));
+    students.push_back(new CGPACalculatorLib::Student("111-111-111", "Jane Doe"));
+    students.push_back(new CGPACalculatorLib::Student("222-222-222", "Olivia Patel"));
+    students.push_back(new CGPACalculatorLib::Student("333-333-333", "Karsyn Estrada"));
+    students.push_back(new CGPACalculatorLib::Student("444-444-444", "Khloe Leach"));
+
+    std::vector<CGPACalculatorLib::Course*> courses1, courses2, courses3, courses4, courses5; 
+
+    courses1.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.5));
+    courses1.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.4));
+    courses1.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
+    courses1.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.5));
+    courses1.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.5));
+    
+    courses2.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.0));
+    courses2.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.0));
+    courses2.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.5));
+    courses2.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.5));
+    courses2.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.5));
+
+    courses3.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.1));
+    courses3.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.1));
+    courses3.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.6));
+    courses3.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.6));
+    courses3.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.6));
+
+    courses4.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.2));
+    courses4.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.2));
+    courses4.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
+    courses4.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.7));
+    courses4.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.7));
+
+    courses5.push_back(new CGPACalculatorLib::Course("CSIT212","Quantitative Methods", 4.2));
+    courses5.push_back(new CGPACalculatorLib::Course("CS313","Automata Theory and Formal Languages", 3.2));
+    courses5.push_back(new CGPACalculatorLib::Course("CS365","Applied AI", 4.7));
+    courses5.push_back(new CGPACalculatorLib::Course("CS345","Intelligent Systems 1", 4.7));
+    courses5.push_back(new CGPACalculatorLib::Course("CSIT321","Application Development", 4.7));
+
+    return 0;    
+}
 
 int test_Student_no_course(std::vector<CGPACalculatorLib::Student*>& students){
     students.push_back(new CGPACalculatorLib::Student("123-456-789", "John Doe"));
@@ -18,7 +60,10 @@ int main(int argc, char* argv[]){
     std::vector<CGPACalculatorLib::Student*> students;
 
     if(op == "Student") {
-       return test_Student_no_course(students); 
+        return test_Student_no_course(students); 
+    }
+    if(op == "StudentWithCourse"){
+        return test_Student_with_course(students);
     }
 
     return -1;
