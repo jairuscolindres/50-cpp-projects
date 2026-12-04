@@ -46,6 +46,11 @@ namespace CGPACalculatorLib {
             return id + " - " + name;    
         }
 
+        std::string get_id(){ return id; }
+        std::string get_name(){ return name; }
+        std::vector<Course*> get_courses() { return courses; }
+        double get_cgpa() { return cgpa; }
+
         
     };
 }

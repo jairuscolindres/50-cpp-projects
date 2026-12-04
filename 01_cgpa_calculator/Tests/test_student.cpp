@@ -79,6 +79,9 @@ int test_Student_to_string(std::vector<CGPACalculatorLib::Student*>& students){
     return pass == 1? 0 : -1;
 }
 
+int test_get_cgpa(CGPACalculatorLib::Student& student){
+    // TODO: test get_cgpa if it's not yet initialized
+}
 
 int main(int argc, char* argv[]){
     if(argc < 2) return -1;
